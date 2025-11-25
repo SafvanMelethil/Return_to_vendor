@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Return to Vendor - United Pharmacy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo-title">
+        <img src="logo.jpg" alt="United Pharmacy Logo" class="logo" />
+        <div class="title-block">
+          <h1>Return to Vendor</h1>
+          <p class="subtitle">United Pharmacy</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="meta-section">
+      <div class="field">
+        <label for="supplierSelect">Supplier</label>
+        <select id="supplierSelect">
+          <option value="">-- Select Supplier --</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="supplierCode">Supplier Code</label>
+        <input type="text" id="supplierCode" />
+      </div>
+      <div class="field">
+        <label for="invoiceNumber">Invoice Number</label>
+        <input type="text" id="invoiceNumber" placeholder="Enter invoice number" />
+      </div>
+      <div class="field">
+        <label for="currentDate">Date</label>
+        <input type="text" id="currentDate" readonly />
+      </div>
+    </section>
+
+    <section class="line-section">
+      <h2>Return Lines</h2>
+      <div class="line-inputs">
+        <div class="field">
+          <label for="materialCode">Material Code</label>
+          <input type="text" id="materialCode" placeholder="Type or scan material code" />
+        </div>
+
+        <div class="field">
+          <label for="materialSearch">Search by Description</label>
+          <input
+            type="text"
+            id="materialSearch"
+            list="materialSuggestions"
+            placeholder="Type part of the name, e.g., Panadol"
+          />
+          <datalist id="materialSuggestions"></datalist>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <input type="text" id="description" readonly />
+        </div>
+        <div class="field small">
+          <label for="expiryDate">Expiry Date</label>
+          <input type="date" id="expiryDate" />
+        </div>
+        <div class="field small">
+          <label for="batch">Batch</label>
+          <input type="text" id="batch" />
+        </div>
+        <div class="field small">
+          <label for="qty">QTY</label>
+          <input type="number" id="qty" min="1" value="1" />
+        </div>
+        <div class="field small">
+          <label for="price">Price / Piece</label>
+          <input type="number" id="price" min="0" step="0.01" />
+        </div>
+        <div class="field">
+          <label for="reason">Reason</label>
+          <input type="text" id="reason" placeholder="Reason for return" />
+        </div>
+        <button id="addLineBtn" class="btn primary">Add Line</button>
+      </div>
+
+      <table id="linesTable">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Material Code</th>
+            <th>Description</th>
+            <th>Expiry Date</th>
+            <th>Batch</th>
+            <th>QTY</th>
+            <th>Amount</th>
+            <th>Reason</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="totals">
+        <span>Total Amount:</span>
+        <span id="totalAmount">0.00</span>
+      </div>
+    </section>
+
+    <section class="footer-section">
+      <div class="receiver-block">
+        <label>Receiver Name:</label>
+        <input type="text" id="receiverName" placeholder="Enter receiver name" />
+      </div>
+      <div class="receiver-block">
+        <label>Signature:</label>
+        <input type="text" id="receiverSignature" placeholder="Signature" />
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="generatePdfBtn" class="btn primary">Generate PDF</button>
+      <button id="clearFormBtn" class="btn secondary">Clear Form</button>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.3/jspdf.plugin.autotable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
